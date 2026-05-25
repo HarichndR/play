@@ -1,0 +1,673 @@
+/* ====================================================
+   PLAYO — Global Design System
+   Premium Sports-Tech UI (Light & Dark Support)
+   ==================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Common Tokens */
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+  --nav-height: 80px;
+
+  /* Responsive Container Constraints */
+  --container-max: 1280px;
+  --container-narrow: 1024px;
+  --gutter: 24px;
+  --swipe-card-size: 290px;
+
+  /* ── Light Theme (Default) ────────────────────────── */
+  --bg-main: #EAF8EE;
+  /* Very light premium greenish glow close to white (80% white, 20% green vibe) */
+  --bg-card: #FFFFFF;
+  --bg-surface: #E2F4E8;
+  /* Harmonized light-green surface for input fields and tabs */
+  --bg-elevated: #FFFFFF;
+
+  --color-primary: #1D4ED8;
+  /* Darker Blue for better contrast on white/light-blue */
+  --color-primary-soft: #EFF6FF;
+  --color-primary-glow: rgba(29, 78, 216, 0.12);
+  --color-accent: #15803D;
+  /* Darker Green */
+  --color-danger: #DC2626;
+  --color-danger-soft: #FEF2F2;
+  --color-danger-glow: rgba(220, 38, 38, 0.1);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --border-default: #D2E8D9;
+  /* Tinted premium light green borders */
+  --border-subtle: #E8F6ED;
+  /* Very soft light green subtle border */
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-primary: 0 10px 15px -3px rgba(29, 78, 216, 0.2);
+
+  /* Z-Index Standardization */
+  --z-base: 0;
+  --z-dropdown: 50;
+  --z-nav: 100;
+  --z-modal: 200;
+  --z-toast: 999;
+
+  --gradient-text: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+  --gradient-primary: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+
+  /* Aurora Background Glows (Light Mode - More Vibrant) */
+  --blob-bg-1: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, rgba(168, 85, 247, 0) 70%);
+  --blob-bg-2: radial-gradient(circle, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0) 70%);
+  --blob-bg-3: radial-gradient(circle, rgba(236, 72, 153, 0.22) 0%, rgba(236, 72, 153, 0) 70%);
+
+
+  --bg-navbar-scrolled: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Responsive Layout Variable Overrides ────────────────── */
+
+/* Tablets and small laptops */
+@media (min-width: 640px) {
+  :root {
+    --swipe-card-size: 340px;
+  }
+}
+
+/* 12-15 inch laptops (standard screen sizes) */
+@media (min-width: 1280px) {
+  :root {
+    --container-max: 1440px;
+    --gutter: 32px;
+    --swipe-card-size: 410px;
+  }
+}
+
+/* 15-19 inch large laptops / desktop monitors (wide screen sizes) */
+@media (min-width: 1600px) {
+  :root {
+    --container-max: 1720px;
+    --gutter: 48px;
+    --swipe-card-size: 480px;
+  }
+}
+
+/* Massive displays / ultra-wide monitors */
+@media (min-width: 1920px) {
+  :root {
+    --container-max: 1840px;
+    --gutter: 64px;
+    --swipe-card-size: 540px;
+  }
+}
+
+/* ── Dark Theme Overrides ───────────────────────────── */
+html[data-theme='dark'] {
+  --bg-main: #0B0E14;
+  --bg-card: #121720;
+  --bg-surface: #181E29;
+  --bg-elevated: #181E29;
+
+  --color-primary: #3B82F6;
+  --color-primary-glow: rgba(59, 130, 246, 0.2);
+  --color-accent: #22C55E;
+  --color-danger: #F87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.1);
+  --color-danger-glow: rgba(248, 113, 113, 0.2);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.6);
+  --shadow-primary: 0 8px 16px rgba(59, 130, 246, 0.2);
+
+  --gradient-text: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 100%);
+
+  /* Aurora Background Glows (Dark Mode - Deep Ambient Glow) */
+  --blob-bg-1: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, rgba(168, 85, 247, 0) 70%);
+  --blob-bg-2: radial-gradient(circle, rgba(6, 182, 212, 0.20) 0%, rgba(6, 182, 212, 0) 70%);
+  --blob-bg-3: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, rgba(236, 72, 153, 0) 70%);
+
+
+  --bg-navbar-scrolled: rgba(11, 14, 20, 0.85);
+}
+
+/* ── Reset & Base ────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  /* Base */
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  /* Scale everything down on tablets/mobile */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Sport-specific hero accent colors */
+[data-sport-accent="pickleball"] {
+  --hero-glow: rgba(163, 230, 53, 0.12);
+  --hero-glow2: rgba(59, 130, 246, 0.08);
+}
+
+[data-sport-accent="badminton"] {
+  --hero-glow: rgba(251, 191, 36, 0.15);
+  --hero-glow2: rgba(239, 68, 68, 0.06);
+}
+
+[data-sport-accent="box_cricket"] {
+  --hero-glow: rgba(56, 189, 248, 0.14);
+  --hero-glow2: rgba(99, 102, 241, 0.08);
+}
+
+[data-sport-accent="volleyball"] {
+  --hero-glow: rgba(251, 146, 60, 0.14);
+  --hero-glow2: rgba(239, 68, 68, 0.06);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* ── Utility Classes ─────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  :root {
+    --gutter: 20px;
+  }
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+[data-theme='dark'] .glass {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section {
+  padding: 80px 0;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 48px 0;
+  }
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.gap-4 {
+  gap: 16px;
+}
+
+
+
+.page-wrapper {
+  flex: 1;
+  padding-top: var(--nav-height);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 0;
+}
+
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-xl);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  border: 1px solid transparent;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 20px -5px rgba(29, 78, 216, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.skeleton {
+  background: var(--bg-surface);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  z-index: 1999;
+}
+
+/* ── Surfaces & Cards ───────────────────────────── */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2xl);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-default);
+}
+
+/* ── Form Controls ──────────────────────────────── */
+.input,
+.select,
+.textarea {
+  background-color: var(--bg-surface);
+  border: 2px solid transparent;
+  border-radius: var(--radius-xl);
+  padding: 14px 20px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 100%;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  background-color: var(--bg-card);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-glow);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  margin-left: 4px;
+}
+
+/* ── Specialized Utilities ───────────────────────── */
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-danger {
+  color: var(--color-danger);
+}
+
+/* Sporty Neon Highlights */
+.neon-glow-primary {
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+}
+
+.neon-glow-accent {
+  box-shadow: 0 0 15px rgba(21, 128, 61, 0.4);
+}
+
+/* Spinner & Loading Sentinels */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 0;
+  width: 100%;
+}
+
+.spinner {
+  animation: rotate 1s linear infinite;
+  color: var(--color-primary);
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Kinetic Sporty Card Hover */
+.sporty-card {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.sporty-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Star rating dynamic animation */
+.rating-star-bounce {
+  transition: transform 0.2s ease;
+}
+
+.rating-star-bounce:active {
+  transform: scale(1.3);
+}
+
+/* Hide scrollbar utility for horizontal scroll boxes */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* ── Floating Glassmorphic Bubble Theme for Cards & Containers ───────────────────────── */
+@keyframes bubbleBob {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Base style for bubble-like glassy containers */
+.card,
+.glass,
+.sporty-card {
+  border-radius: 28px !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+
+  /* Light Mode Bubble Gradient & Double Reflective Shadows */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.42) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow:
+    0 16px 36px rgba(11, 22, 14, 0.05),
+    inset 0 2px 4px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.02) !important;
+
+  /* Smooth transitions for all visual alterations */
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+  /* Ambient organic bobbing simulation when stationary */
+  animation: bubbleBob 7s ease-in-out infinite;
+}
+
+/* Offset animation starting times so cards bob out-of-sync for organic natural movement! */
+.card:nth-child(even),
+.sporty-card:nth-child(even) {
+  animation-delay: -2s;
+  animation-duration: 8s;
+}
+
+.card:nth-child(3n),
+.sporty-card:nth-child(3n) {
+  animation-delay: -4.5s;
+  animation-duration: 9s;
+}
+
+/* Dark Mode dynamic adaptations for the glassy bubble theme */
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .glass,
+html[data-theme='dark'] .sporty-card {
+  background: linear-gradient(135deg, rgba(18, 23, 32, 0.75) 0%, rgba(10, 14, 22, 0.48) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Breathtaking hover reaction mimicking a bubble floating up, expanding, and glowing! */
+.card:hover,
+.glass:hover,
+.sporty-card:hover {
+  /* Pause resting bobbing animation and apply scaling/lifting translate on hover */
+  animation-play-state: paused !important;
+  transform: translateY(-10px) scale(1.03) !important;
+
+  /* Enhanced volumetric soft shadow & bright border highlights */
+  border-color: rgba(59, 130, 246, 0.52) !important;
+  /* Premium electric cyan highlight */
+  box-shadow:
+    0 28px 56px rgba(11, 22, 14, 0.12),
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Dark theme hover glow adjustment */
+html[data-theme='dark'] .card:hover,
+html[data-theme='dark'] .glass:hover,
+html[data-theme='dark'] .sporty-card:hover {
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  box-shadow:
+    0 32px 64px rgba(0, 0, 0, 0.55),
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.2),
+    0 0 24px rgba(59, 130, 246, 0.25) !important;
+}

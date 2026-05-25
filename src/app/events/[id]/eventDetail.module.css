@@ -1,0 +1,289 @@
+.pageGrid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 64px;
+}
+
+@media (max-width: 1024px) {
+  .pageGrid { grid-template-columns: 1fr; }
+}
+
+.mainCol {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.heroSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mainImageWrapper {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-xl);
+}
+
+.mainImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+}
+
+.sportBadge {
+  background: var(--color-primary);
+  color: white;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+}
+
+.spotsBadge {
+  background: rgba(255,255,255,0.2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.eventTitle {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin: 16px 0 8px;
+  line-height: 1;
+}
+
+.venueLocation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 16px;
+}
+
+.thumbnail {
+  width: 100px;
+  height: 70px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.thumbnailActive {
+  border-color: var(--color-primary);
+}
+
+.contentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.description {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.rosterCount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.playerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.playerCard {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.playerAvatar {
+  width: 50px;
+  height: 50px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.organizerBadge {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.sidebarCol {
+  position: relative;
+}
+
+.stickyContainer {
+  position: sticky;
+  top: calc(var(--nav-height) + 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.joinCard {
+  background: var(--bg-card);
+  padding: 32px;
+  border-radius: var(--radius-3xl);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-xl);
+}
+
+.cardSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardDivider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 24px 0;
+}
+
+.organizerAvatar {
+  width: 48px;
+  height: 48px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.statCard {
+  background: var(--bg-surface);
+  padding: 32px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--border-default);
+}
+
+.specList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.specItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inviteBox {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: var(--radius-2xl);
+  border: 2px dashed var(--border-default);
+  text-align: center;
+}
+
+.codeBox {
+  background: var(--bg-surface);
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  margin-top: 12px;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebarActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sideAction {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sideAction:hover {
+  background: var(--bg-surface);
+  color: var(--color-primary);
+}
+
+.floatingAction {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 20px;
+}

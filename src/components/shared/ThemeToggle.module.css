@@ -1,0 +1,77 @@
+.toggleWrapper {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track {
+  width: 60px;
+  height: 32px;
+  background: var(--bg-surface);
+  border-radius: 20px;
+  position: relative;
+  border: 1px solid var(--border-default);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+[data-theme='dark'] .track {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.thumb {
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 2;
+  color: #f59e0b;
+}
+
+[data-theme='dark'] .thumb {
+  background: #f8fafc;
+  color: #6366f1;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+.icon {
+  stroke-width: 2.5px;
+}
+
+.icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  height: 100%;
+  width: 100%;
+  opacity: 0.4;
+}
+
+.bgIcon {
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.active {
+  opacity: 1;
+  color: var(--primary);
+}
+
+/* Premium Hover Effect */
+.toggleWrapper:hover .track {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}

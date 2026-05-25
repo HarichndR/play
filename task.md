@@ -1,0 +1,7 @@
+- `[x]` Run ESLint auto-fix (`npm run lint -- --fix`) to automatically resolve unused imports, `const` preferences, and simple syntax issues.
+- `[x]` Fix Function Hoisting errors in Admin and Events pages (converting `const fn = async () => {}` to `async function fn() {}`).
+- `[/]` Fix Cascading Renders (`set-state-in-effect`) by wrapping state updates in `setTimeout`.
+- `[ ]` Suppress `next/image` warnings for user-uploaded `<img>` tags.
+- `[ ]` Resolve missing `useEffect` dependencies.
+- `[ ]` Replace remaining `any` types with `unknown` and fix unescaped entities.
+- `[ ]` Run final `npm run lint` and `npm run build` verification.
